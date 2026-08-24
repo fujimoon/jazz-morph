@@ -1,0 +1,23 @@
+{
+  "name": "jazz-morph",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "MP3 -> score -> emergent re-performance. Web (Next.js) + Desktop (Electron).",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "sample": "tsx tools/gen-sample.ts",
+    "dev:web": "npm run dev -w @jazz-morph/web",
+    "dev:desktop": "npm run dev -w @jazz-morph/desktop",
+    "build:web": "npm run build -w @jazz-morph/web",
+    "build:desktop": "npm run build -w @jazz-morph/desktop",
+    "typecheck": "tsc -p packages/core --noEmit && tsc -p packages/ui --noEmit"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@jazz-morph/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "node ../../scripts/sync-samples.mjs",
+    "dev": "next dev -p 3100",
+    "prebuild": "node ../../scripts/sync-samples.mjs",
+    "build": "next build",
+    "start": "next start -p 3100",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@jazz-morph/core": "*",
+    "@jazz-morph/ui": "*",
+    "next": "^16.3.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "typescript": "^5.7.2"
+  }
+}

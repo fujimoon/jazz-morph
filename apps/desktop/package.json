@@ -1,0 +1,65 @@
+{
+  "name": "@jazz-morph/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "sync": "node ../../scripts/sync-samples.mjs",
+    "build:main": "tsc -p tsconfig.electron.json",
+    "dev": "npm run sync && npm run build:main && concurrently -k -n vite,electron -c cyan,yellow \"vite\" \"wait-on tcp:127.0.0.1:5174 && cross-env VITE_DEV_SERVER_URL=http://localhost:5174 electron dist-electron/main.js\"",
+    "build": "npm run sync && npm run build:main && vite build",
+    "start": "npm run build && electron dist-electron/main.js",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "@jazz-morph/core": "*",
+    "@jazz-morph/ui": "*",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^5.0.4",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^43.4.1",
+    "typescript": "^5.7.2",
+    "vite": "^7.1.12",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "dev.jazzmorph.desktop",
+    "productName": "Jazz Morph",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "dist-electron/**"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/samples",
+        "to": "samples"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.music",
+      "target": [
+        "dmg"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    }
+  }
+}
